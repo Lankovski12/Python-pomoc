@@ -15,7 +15,8 @@ Repozitorij je namenjen učencem Digital School pri tečaju Python. Tukaj najde�
 5. [Input](#input)
 6. [While zanka](#while-zanka)
 7. [For zanka](#for-zanka)
-8. [Seznami](#seznami)
+8. [Break in continue](#break-in-continue)
+9. [Seznami](#seznami)
 
 **Naloge**
 
@@ -183,6 +184,36 @@ print("Konec!")
 # Konec!
 ```
 
+## Break in continue
+
+### Break
+
+Ker ne želimo, da naši programi predolgo trajajo oziroma ne želimo, da deljo ne potrebne izračune, vpeljemo besedo 'break'. Break predčasno prekine delovanje programa. Recimo, da v seznamu želim najti določeno število. Število recimo najdem na tretjem mestu, a res potrebujem preveriti še vseh ostalih 7 mest? Ne. Ko število najdemo, takoj prekinemo for ali while zanko.
+
+```python
+seznam = [2, 4, 5, 6, 1, 7, 8, 9, 3, 10]
+mesto_ki_ga_iscem = -1
+for i in range(len(seznam)):
+    if seznam[i] == 5:
+        mesto_ki_ga_iscem = i
+        break
+print("Element je na ", mesto_ki_ga_iscem)
+```
+
+### Continue
+
+Včasih pa moramo pregledati cel seznam, vendar ne rabimo na vsakem elemntu delati računov, spreminjanja in tako dalje. Takrat lahko element preprosto preskočimo. Recimo da želim izpisati vse elemente, ki so na lihem mestu, torej 1, 3, 5 ... Takrat v if stavku preverimo, kje se nahajamo in če smo na lihem mestu samo preskočimo.
+
+```python
+seznam = [2, 4, 5, 6, 1, 7, 8, 9, 3, 10]
+
+for i in range(len(seznam)):
+    if i % 2 != 0: # smo na lihem mestu, preskočimo
+        continue
+    #če nismo preskočilo se spodnja vrstica izvede
+    print(seznam[i])
+```
+
 ## Seznami
 
 ### Kaj je seznam?
@@ -239,6 +270,7 @@ stevila[1] = 100    # vrednost na mestu 1 zamenjamo
 print(stevila)
 # [8, 100, 12, 5]
 ```
+Do zadnjega elementa prideš z '-1', do predzadnjega z '-2' in tako naprej.
 
 Koliko vrednosti je v seznamu, nam pove funkcija `len()`:
 
@@ -478,7 +510,47 @@ Uporabnik naj vnese poljubno število. Program naj preveri, ali je to število p
 
 ## Naloge: seznami
 
-**1. Nakupovalna košarica**
+**1. Ali je seznam prazen oziroma koliko elementov ima?**
+
+Naredi program, ki najprej preveri ali je seznam prazen in izpiše "Prazen seznam", če je. Če seznam ni prazen, naj izpiše število elementov v seznamu, ter nato vpraša uporabnika, kateri element v seznamu želi izpisati. Program nato ta element izpiše. PAZI!!! Preveriti moraš ali je vnešeno mesto elementa veljavno.
+
+Za testiranje ustvari nekaj seznamov na začetku kode.
+
+**2. Manipulacija seznama**
+
+```python
+seznam = [100, 200, 300, 400, 500]
+```
+- Najprej na konec dodaj 600
+- Nato 200 spremeni v 1
+- Izpiši predzadnji element
+
+Drugo alinejo naredi na dva načina. Najprej direktno, saj vidiš da je 200 na indeksu 1. Nato pa se sprehodi čez seznam z for zanko in z if stavkom preverjaj ali je element na trenutnem mestu 200, če da, ga spremeni.
+
+**3. Izpiši vsa števila**
+
+Ustvari seznam in ga s pomočjo for zanke izpiši.
+
+**4. Vsota elementov**
+
+Ustvari seznam in izpiši vsoto elementov.
+
+**5. Obrni seznam**
+```python
+seznam = [100, 200, 300, 400, 500]
+```
+
+Napiši program, ki bo ustvaril seznam, v obratnem vrstnem redu kot je zgornji.
+
+**6. Najdi**
+
+Ustvari dolg seznam. Program uporabnika vpraša katero število misli, da je v seznamu. Tvoj program nato preveri v tem seznamu ali je to število v njem. Če je izpiše mesto na kterem se število nahaja. Če ni, naj izpiše da števila ni v seznamu. Pomagaj si z 'break'.
+
+**7. Samo soda mesta**
+
+Ustvari seznam. Tvoj program naj izpiše samo elemente, ki so na sodih mestih. Torej na indeksu: 0,2,4,6... Pomagaj si z 'continue'
+
+**8. Nakupovalna košarica**
 
 V trgovini si v košarico dal nekaj izdelkov. Njihove cene so shranjene v seznamu `cene = [3, 12, 5, 8, 2]`. Napiši program, ki se s for zanko sprehodi čez košarico in za vsak izdelek izpiše, koliko stane. Na koncu naj izpiše, koliko moraš plačati skupaj.
 
@@ -500,7 +572,7 @@ Nimaš dovolj denarja, nekaj moraš vrniti na polico!
 
 *Bonus:* Program naj izpiše še, koliko denarja ti ostane oziroma koliko ti ga manjka.
 
-**2. Lov na zaklad**
+**9. Lov na zaklad**
 
 Pred tabo je 8 skrinj, oštevilčenih od 0 do 7. V nekaterih je zlato, nekatere pa so prazne. Kaj je v skrinjah, je shranjeno v seznamu (0 pomeni prazno skrinjo):
 
@@ -514,7 +586,7 @@ Igralec ima 3 poskuse. Program naj ga vsakič vpraša "Katero skrinjo odpreš (0
 
 *Bonus:* Ko igralec skrinjo odpre, jo izprazni (vrednost nastavi na 0), da istega zlata ne more pobrati dvakrat.
 
-**3. Vremenska postaja**
+**10. Vremenska postaja**
 
 Postal si vremenar. Vsak dan v tednu izmeriš temperaturo. Naredi prazen seznam in uporabnika sedemkrat vprašaj "Temperatura za dan [številka dneva]: ". Vsako temperaturo dodaj v seznam.
 
