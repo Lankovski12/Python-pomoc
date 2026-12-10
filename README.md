@@ -17,6 +17,7 @@ Repozitorij je namenjen učencem Digital School pri tečaju Python. Tukaj najde�
 7. [For zanka](#for-zanka)
 8. [Break in continue](#break-in-continue)
 9. [Seznami](#seznami)
+10. [Turtle (risanje)](#turtle-risanje)
 
 **Naloge**
 
@@ -26,6 +27,7 @@ Repozitorij je namenjen učencem Digital School pri tečaju Python. Tukaj najde�
 4. [Naloge: samo for zanka](#naloge-samo-for-zanka)
 5. [Težje naloge: for zanka](#težje-naloge-for-zanka)
 6. [Naloge: seznami](#naloge-seznami)
+7. [Naloge: turtle](#naloge-turtle)
 
 ---
 
@@ -326,6 +328,220 @@ for stevilo in stevila:
 print("Vsota je", vsota)
 # Vsota je 28
 ```
+
+## Turtle (risanje)
+
+### Kaj je turtle?
+
+Turtle (po slovensko želva) je knjižnica za risanje. Na zaslonu imamo želvo, ki drži svinčnik. Ko se premika, za sabo riše črto. Mi ji z ukazi povemo, kam naj gre, in tako nastane slika.
+
+### Kako dobimo turtle na računalnik?
+
+Turtle je **že del Pythona**, zato ga ni treba posebej nameščati (ne potrebuješ `pip install`).
+
+| Kje programiraš | Kaj moraš narediti |
+|-----------------|--------------------|
+| **Thonny** | Nič, vse deluje takoj. Priporočamo za začetnike. |
+| **Windows** (Python s python.org) | Pri namestitvi Pythona mora biti obkljukano **tcl/tk and IDLE** (privzeto je že obkljukano). |
+| **Mac** (Python s python.org) | Nič, deluje takoj. |
+| **Linux** | V terminalu poženi `sudo apt install python3-tk` |
+| **Splet** | Uporabi [trinket.io/turtle](https://trinket.io/turtle). Večina drugih spletnih urejevalnikov turtla ne podpira, ker ne znajo odpreti okna. |
+
+**Ali deluje?** Odpri Python in poženi to kodo. Če se odpre okno in želva nariše črto, je vse pripravljeno.
+
+```python
+import turtle
+turtle.forward(100)
+turtle.done()
+```
+
+> **Pazi!** Svoje datoteke **nikoli ne poimenuj `turtle.py`**! Python bo potem namesto prave knjižnice uvozil tvojo datoteko in nič ne bo delovalo. Poimenuj jo na primer `risanje.py`.
+
+### Kako začnemo?
+
+Vsak program s turtlom ima enak začetek in konec:
+
+```python
+import turtle            # uvozimo knjižnico
+
+t = turtle.Turtle()      # ustvarimo želvo z imenom t
+
+# tukaj pišemo ukaze za risanje
+
+turtle.done()            # okno ostane odprto, dokler ga ne zapremo
+```
+
+### Osnovni ukazi
+
+**Premikanje**
+
+| Ukaz | Kaj naredi |
+|------|------------|
+| `t.forward(100)` | Gre naprej za 100 korakov |
+| `t.backward(50)` | Gre nazaj za 50 korakov |
+| `t.right(90)` | Se obrne desno za 90 stopinj |
+| `t.left(45)` | Se obrne levo za 45 stopinj |
+| `t.goto(x, y)` | Gre na točko (x, y) |
+| `t.setheading(90)` | Se obrne v točno določeno smer (0 desno, 90 gor, 180 levo, 270 dol) |
+
+**Svinčnik**
+
+| Ukaz | Kaj naredi |
+|------|------------|
+| `t.penup()` | Dvigne svinčnik, želva se premika, a ne riše |
+| `t.pendown()` | Spusti svinčnik, želva spet riše |
+| `t.pensize(5)` | Debelina črte |
+| `t.color("red")` | Barva črte |
+
+**Liki in barvanje**
+
+| Ukaz | Kaj naredi |
+|------|------------|
+| `t.circle(50)` | Nariše krog s polmerom 50 |
+| `t.dot(20)` | Nariše piko s premerom 20 |
+| `t.fillcolor("yellow")` | Barva, s katero bomo pobarvali lik |
+| `t.begin_fill()` | Začni barvati (pred risanjem lika) |
+| `t.end_fill()` | Končaj barvati (po risanju lika) |
+
+**Ostalo**
+
+| Ukaz | Kaj naredi |
+|------|------------|
+| `t.speed(0)` | Hitrost želve: 1 je najpočasneje, 10 hitro, 0 najhitreje |
+| `t.hideturtle()` | Skrije želvo, da se vidi samo risba |
+| `t.shape("turtle")` | Namesto puščice nariše pravo želvico |
+| `turtle.bgcolor("black")` | Barva ozadja |
+
+Nekaj barv, ki jih lahko uporabiš: `"red"`, `"orange"`, `"yellow"`, `"green"`, `"blue"`, `"purple"`, `"pink"`, `"brown"`, `"black"`, `"white"`, `"gray"`, `"gold"`, `"lightblue"`, `"cyan"`, `"magenta"`.
+
+### Koordinatni sistem
+
+Želva na začetku stoji na sredini okna, na točki (0, 0), in gleda desno. Če gremo desno, se x povečuje, če gremo gor, se povečuje y. Levo in dol so negativna števila.
+
+<img width="300" alt="koordinatni sistem" src="slike/turtle/koordinate.png" />
+
+### Kako izračunamo kot?
+
+Ko želva obide cel lik, se skupaj obrne za 360 stopinj. Če ima lik `n` stranic, se mora na vsakem oglišču obrniti za `360 / n` stopinj.
+
+| Lik | Stranic | Obrat |
+|-----|---------|-------|
+| Trikotnik | 3 | 120 |
+| Kvadrat | 4 | 90 |
+| Petkotnik | 5 | 72 |
+| Šestkotnik | 6 | 60 |
+
+### Primeri
+
+Vse primere najdeš tudi v mapi [primeri_turtle](primeri_turtle).
+
+**Primer 1: Kvadrat s for zanko**
+
+Kvadrat ima 4 enake stranice, zato 4-krat ponovimo: pojdi naprej, obrni se za 90 stopinj.
+
+```python
+import turtle
+
+t = turtle.Turtle()
+
+for i in range(4):
+    t.forward(100)
+    t.right(90)
+
+turtle.done()
+```
+
+<img width="250" alt="kvadrat" src="slike/turtle/kvadrat.png" />
+
+**Primer 2: Barve in pobarvan krog**
+
+Pred risanjem lika napišemo `begin_fill()`, po risanju pa `end_fill()`. Vse, kar je vmes, se pobarva.
+
+```python
+import turtle
+
+t = turtle.Turtle()
+t.pensize(5)
+t.color("blue")
+t.fillcolor("yellow")
+
+t.begin_fill()
+t.circle(80)
+t.end_fill()
+
+turtle.done()
+```
+
+<img width="250" alt="krog" src="slike/turtle/barve.png" />
+
+**Primer 3: Semafor (penup, goto in seznam barv)**
+
+Z `penup()` in `goto()` se premaknemo na drugo mesto, ne da bi risali. Barve luči imamo shranjene v seznamu in se čez njih sprehodimo s for zanko.
+
+```python
+import turtle
+
+t = turtle.Turtle()
+t.speed(0)
+
+# ohišje semaforja
+t.penup()
+t.goto(-50, -160)
+t.pendown()
+t.fillcolor("black")
+t.begin_fill()
+for i in range(2):
+    t.forward(100)
+    t.left(90)
+    t.forward(320)
+    t.left(90)
+t.end_fill()
+
+# tri luči
+barve = ["green", "yellow", "red"]
+y = -140
+for barva in barve:
+    t.penup()
+    t.goto(0, y)
+    t.pendown()
+    t.fillcolor(barva)
+    t.begin_fill()
+    t.circle(40)
+    t.end_fill()
+    y = y + 100
+
+t.hideturtle()
+turtle.done()
+```
+
+<img width="250" alt="semafor" src="slike/turtle/semafor.png" />
+
+**Primer 4: Vzorec iz kvadratov**
+
+Če kvadrat narišemo večkrat in se vmes vsakič malo obrnemo, nastane lep vzorec. Z `barve[i % 6]` izmenjujemo barve iz seznama (ko pridemo do konca seznama, začnemo spet od začetka).
+
+```python
+import turtle
+
+turtle.bgcolor("black")
+t = turtle.Turtle()
+t.speed(0)
+t.pensize(2)
+
+barve = ["red", "orange", "yellow", "green", "blue", "purple"]
+
+for i in range(36):
+    t.color(barve[i % 6])
+    for j in range(4):
+        t.forward(120)
+        t.right(90)
+    t.right(10)
+
+t.hideturtle()
+turtle.done()
+```
+
+<img width="250" alt="vzorec" src="slike/turtle/vzorec.png" />
 
 ---
 
@@ -628,3 +844,115 @@ Napiši program, ki:
 *Namig:* Ustvari spremenljivko `najvecje = tocke[0]`. Nato se sprehodi čez seznam in vsakič preveri, ali je trenutno število večje od `najvecje`. Če je, ga shrani. Za povprečje najprej seštej vse točke in vsoto deli z `len(tocke)`.
 
 *Bonus:* Število 91 se v seznamu pojavi dvakrat. Ali lahko program izpiše obe mesti?
+
+## Naloge: turtle
+
+### Lahke
+
+**1. Kvadrat in trikotnik**
+
+Nariši kvadrat s stranico 150. Najprej ga nariši **brez zanke** (vse ukaze napiši enega pod drugim), nato še **s for zanko**. Koliko vrstic kode si prihranil? Potem nariši še trikotnik.
+
+*Namig:* Pri trikotniku se želva ne obrne za 60 stopinj! Poglej tabelo [Kako izračunamo kot?](#kako-izračunamo-kot)
+
+**2. Kateri lik želiš?**
+
+Program naj uporabnika vpraša "Koliko stranic naj ima lik? " in nato nariše lik s toliko stranicami. Preizkusi 3, 5, 8 in 50. Kaj se zgodi pri 50 stranicah?
+
+*Namig:* Obrat izračunaj z `360 / stranice`.
+
+*Bonus:* Program naj vpraša še po barvi lika in ga pobarva.
+
+**3. Hiška**
+
+Nariši hiško: kvadrat za stene, trikotnik za streho, pravokotnik za vrata in kvadrat za okno. Vsak del naj ima svojo barvo.
+
+*Namig:* Med deli se premikaj s `penup()`, `goto(x, y)` in `pendown()`.
+
+<img width="250" alt="hiška" src="slike/turtle/hiska.png" />
+
+**4. Stopnice**
+
+S for zanko nariši stopnice s 6 stopnicami.
+
+*Bonus:* Uporabnik naj vnese, koliko stopnic želi.
+
+<img width="250" alt="stopnice" src="slike/turtle/stopnice.png" />
+
+### Srednje
+
+**5. Zvezda**
+
+Nariši zvezdo s petimi kraki in jo pobarvaj z zlato barvo (`"gold"`).
+
+*Namig:* Želva gre 5-krat naprej in se vsakič obrne za 144 stopinj.
+
+*Bonus:* Ali znaš narisati zvezdo s 7 ali 9 kraki? Kakšen mora biti obrat?
+
+<img width="250" alt="zvezda" src="slike/turtle/zvezda.png" />
+
+**6. Spirala**
+
+Na črnem ozadju nariši spiralo. Uporabi for zanko, v kateri želva gre naprej in se obrne, vendar gre vsakič malo dlje kot prejšnjič.
+
+*Namig:* Znotraj `for i in range(130):` uporabi `t.forward(i * 2)` in `t.right(91)`. Kaj se zgodi, če namesto 91 napišeš 90, 120 ali 144?
+
+<img width="250" alt="spirala" src="slike/turtle/spirala.png" />
+
+**7. Mavrica krogov**
+
+Imaš seznam barv `barve = ["red", "orange", "yellow", "green", "blue", "purple"]`. S for zanko se sprehodi čez seznam in za vsako barvo nariši krog. Vsak naslednji krog naj bo manjši od prejšnjega.
+
+*Namig:* `t.circle(r)` začne risati spodaj, zato se pred vsakim krogom premakni na `goto(0, -r)`. Tako bodo vsi krogi imeli isto središče.
+
+<img width="250" alt="mavrica" src="slike/turtle/mavrica.png" />
+
+**8. Šahovnica**
+
+Z dvojno for zanko nariši šahovnico velikosti 8x8 s črnimi in belimi polji.
+
+*Namig:* Zunanja zanka naj gre čez vrstice, notranja čez stolpce. Polje je črno, če velja `(vrstica + stolpec) % 2 == 0`, sicer je belo.
+
+<img width="250" alt="šahovnica" src="slike/turtle/sahovnica.png" />
+
+### Težje
+
+**9. Rožica**
+
+Nariši krog, se obrni za 10 stopinj in to ponovi 36-krat. Nastane rožica, ki je videti kot iz spirografa. Nato spreminjaj velikost kroga, kot obrata in število ponovitev. Kateri vzorec ti je najlepši?
+
+*Bonus:* Vsak krog naj bo druge barve iz seznama barv.
+
+<img width="250" alt="rožica" src="slike/turtle/rozica.png" />
+
+**10. Graf temperatur**
+
+Spomniš se naloge Vremenska postaja? Zdaj bomo temperature narisali. Imaš seznam `temperature = [3, -2, 1, -5, 4, 0, -1]`. Za vsak dan nariši stolpec, ki je tako visok, kot je temperatura (pomnoži jo s 25, da bo stolpec dovolj velik). Pozitivne temperature naj bodo rdeče, negativne pa modre in naj gredo navzdol.
+
+*Namig:* Pred vsakim stolpcem se s `goto(x, 0)` postavi na črto in obrni gor s `setheading(90)`. Pri negativni temperaturi gre `forward` sam od sebe nazaj, torej navzdol. Po vsakem stolpcu povečaj x.
+
+<img width="250" alt="graf" src="slike/turtle/graf.png" />
+
+**11. Pijana želva**
+
+Želva se je izgubila in tava naokrog. V zanki 200-krat ponovi: izberi naključno smer (gor, dol, levo ali desno), izberi naključno barvo in pojdi naprej za 20 korakov. Vsakič, ko poženeš program, nastane druga slika.
+
+*Namig:* Na začetek dodaj `import random`. Smer izbereš s `t.setheading(random.choice([0, 90, 180, 270]))`, barvo pa s `random.choice(barve)`.
+
+*Bonus:* Če želva pride preveč daleč od sredine (na primer `t.xcor() > 200`), jo vrni na sredino.
+
+<img width="250" alt="pijana želva" src="slike/turtle/pijana.png" />
+
+**12. Nočno nebo**
+
+Ozadje pobarvaj temno modro (`"midnightblue"`). Na 30 naključnih mest nariši rumene zvezdice različnih velikosti. V kot neba nariši še luno.
+
+*Namig:* Naključno mesto dobiš z `random.randint(-200, 200)` za x in y. Za zvezdico lahko uporabiš kodo iz naloge 5.
+
+<img width="250" alt="nočno nebo" src="slike/turtle/nebo.png" />
+
+### Projekt
+
+**13. Moja risba**
+
+Z vsem, kar si se naučil, nariši svoj prizor: morje z ribo, robota, avto, gozd, pokrajino ... Uporabi vsaj eno for zanko, vsaj en seznam in vsaj tri barve. Na koncu svojo risbo pokaži ostalim.
