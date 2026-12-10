@@ -331,31 +331,7 @@ print("Vsota je", vsota)
 
 ## Turtle (risanje)
 
-### Kaj je turtle?
-
-Turtle (po slovensko želva) je knjižnica za risanje. Na zaslonu imamo želvo, ki drži svinčnik. Ko se premika, za sabo riše črto. Mi ji z ukazi povemo, kam naj gre, in tako nastane slika.
-
-### Kako dobimo turtle na računalnik?
-
-Turtle je **že del Pythona**, zato ga ni treba posebej nameščati (ne potrebuješ `pip install`).
-
-| Kje programiraš | Kaj moraš narediti |
-|-----------------|--------------------|
-| **Thonny** | Nič, vse deluje takoj. Priporočamo za začetnike. |
-| **Windows** (Python s python.org) | Pri namestitvi Pythona mora biti obkljukano **tcl/tk and IDLE** (privzeto je že obkljukano). |
-| **Mac** (Python s python.org) | Nič, deluje takoj. |
-| **Linux** | V terminalu poženi `sudo apt install python3-tk` |
-| **Splet** | Uporabi [trinket.io/turtle](https://trinket.io/turtle). Večina drugih spletnih urejevalnikov turtla ne podpira, ker ne znajo odpreti okna. |
-
-**Ali deluje?** Odpri Python in poženi to kodo. Če se odpre okno in želva nariše črto, je vse pripravljeno.
-
-```python
-import turtle
-turtle.forward(100)
-turtle.done()
-```
-
-> **Pazi!** Svoje datoteke **nikoli ne poimenuj `turtle.py`**! Python bo potem namesto prave knjižnice uvozil tvojo datoteko in nič ne bo delovalo. Poimenuj jo na primer `risanje.py`.
+**Pazi!** Svoje datoteke **nikoli ne poimenuj `turtle.py`**! Python bo potem namesto prave knjižnice uvozil tvojo datoteko in nič ne bo delovalo.
 
 ### Kako začnemo?
 
